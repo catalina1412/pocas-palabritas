@@ -1,4 +1,4 @@
-# Portafolio de collage
+# pocas palabritas — portafolio de collage
 
 Sitio estático (HTML + CSS + JS, sin dependencias) para mostrar mi trabajo de collage.
 
