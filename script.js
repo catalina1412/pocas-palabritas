@@ -12,10 +12,9 @@ function render(series) {
     if (series !== 'Todas' && w.series !== series) return;
     const card = document.createElement('button');
     card.className = 'card';
-    card.style.setProperty('--rot', ((i * 7) % 5 - 2) * 0.7 + 'deg');
-    card.setAttribute('aria-label', 'Ver ' + w.title);
-    card.innerHTML = `<div class="media"><img src="${w.image}" alt="${w.title}" loading="lazy"></div>
-      <div class="meta"><strong>${w.title}</strong><span>${w.year}</span></div>`;
+        card.setAttribute('aria-label', 'Ver ' + w.title);
+    card.innerHTML = `<div class="sheet"><img src="${w.image}" alt="${w.title}" loading="lazy"></div>
+      <div class="meta"><div><strong>${w.title}</strong><span class="detail">${[w.medium, w.size].filter(Boolean).join(" · ")}</span></div><span class="fig">Fig. ${String(i + 1).padStart(2, "0")} · ${w.year}</span></div>`;
     card.addEventListener('click', () => open(w));
     grid.appendChild(card);
   });
