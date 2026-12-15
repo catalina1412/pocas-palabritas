@@ -58,14 +58,7 @@ section { padding: 5rem 5vw; }
 .meta .fig { color: var(--graphite); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; }
 .meta .detail { color: var(--graphite); display: block; font-size: .82rem; }
 
-/* proceso */
-.process { background: var(--snow); border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
-.process-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; max-width: 1000px; }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; }
-.process ol { list-style: none; padding: 0; }
-.process li { display: grid; grid-template-columns: 3rem 1fr; padding: .9rem 0; border-bottom: 1px solid var(--stone); }
-.process li span { font-family: 'Special Elite', monospace; color: var(--accent); }
-.note { grid-column: 2; font-size: .78rem; color: var(--graphite); font-style: italic; margin-top: -1rem; }
 
 /* sobre mí */
 .about-body { max-width: 640px; }
@@ -93,8 +86,7 @@ figcaption { padding: 1rem 0 0; font-size: .85rem; color: #d9d1c1; }
 .close:hover { color: #e5a58f; }
 
 @media (max-width: 800px) {
-  .intro-row, .process-body { grid-template-columns: 1fr; gap: 1.5rem; }
-  .note { grid-column: 1; margin-top: 0; }
+  .intro-row { grid-template-columns: 1fr; gap: 1.5rem; }
   .nav { padding: .8rem 5vw; gap: .5rem; }
   .nav nav a { margin-left: .6rem; font-size: .62rem; letter-spacing: .04em; }
   .logo { font-size: .95rem; white-space: nowrap; }
