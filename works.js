@@ -11,9 +11,11 @@ const WORKS = [
 ];
 
 // ============================================================
-// FOTOS DE TALLERES.
-// Copia cada foto a images/talleres/ y agrega una línea como esta:
+// FOTOS Y VIDEOS (.mp4) DE TALLERES.
+// Copia cada archivo a images/talleres/ y agrega una línea como esta:
 //   "images/talleres/taller-1.jpg",
 // ============================================================
 const TALLERES = [
+  "images/talleres/taller-1.mp4",
+  "images/talleres/taller-2.mp4"
 ];

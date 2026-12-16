@@ -65,10 +65,10 @@ h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; }
 .workshops .label { display: table; }
 .workshops h2 { margin-bottom: 1rem; }
 .workshops-text { max-width: 52ch; margin-bottom: 2.5rem; }
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 340px)); gap: 1.5rem; }
 .photos:empty { display: none; }
 .photo { background: none; border: 0; padding: 0; cursor: zoom-in; }
-.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.photo img, .photo video { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
 
 /* sobre mí */
 .about-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 640px); gap: 3.5rem; align-items: start; }
@@ -93,7 +93,7 @@ footer { background: var(--ink); color: #8f877b; text-align: center; padding: 1.
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(28,24,21,.94); display: grid; place-items: center; padding: 2rem; }
 .lightbox[hidden] { display: none; }
 .lightbox figure { max-width: min(92vw, 520px); max-height: 94vh; overflow: auto; }
-.lb-img img { width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+.lb-img img, .lb-img video { width: 100%; max-height: 76vh; object-fit: contain; display: block; }
 figcaption { padding: 1rem 0 0; font-size: .85rem; color: #d9d1c1; }
 .close { position: absolute; top: 1rem; right: 1.5rem; background: none; border: 0; color: var(--paper); font-size: 2.6rem; cursor: pointer; line-height: 1; }
 .close:hover { color: #e5a58f; }

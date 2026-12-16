@@ -23,15 +23,19 @@ function render(series) {
   });
 }
 
+const esVideo = src => src.endsWith('.mp4');
+
 function open(w, nombre) {
-  lbImg.innerHTML = `<img src="${w.image}" alt="${nombre}">`;
+  lbImg.innerHTML = esVideo(w.image)
+    ? `<video src="${w.image}" aria-label="${nombre}" autoplay loop muted playsinline controls></video>`
+    : `<img src="${w.image}" alt="${nombre}">`;
   const detalle = [w.title, w.year, w.medium, w.size].filter(Boolean).join(' · ');
   lbCap.textContent = detalle;
   lbCap.hidden = !detalle;
   lb.hidden = false;
   document.body.style.overflow = 'hidden';
 }
-function close() { lb.hidden = true; document.body.style.overflow = ''; }
+function close() { lb.hidden = true; lbImg.innerHTML = ''; document.body.style.overflow = ''; }
 document.getElementById('close').onclick = close;
 lb.addEventListener('click', e => { if (e.target === lb) close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -55,14 +59,16 @@ if (series.length > 1) {
 }
 render('Todas');
 
-// Fotos de talleres (si no hay ninguna, no se muestra la cuadrícula)
+// Fotos y videos de talleres (si no hay ninguno, no se muestra la cuadrícula)
 const photos = document.getElementById('photos');
 TALLERES.forEach((src, i) => {
   const b = document.createElement('button');
-  const nombre = 'Foto de taller ' + (i + 1);
+  const nombre = (esVideo(src) ? 'Video' : 'Foto') + ' de taller ' + (i + 1);
   b.className = 'photo';
   b.setAttribute('aria-label', 'Ver ' + nombre.toLowerCase());
-  b.innerHTML = `<img src="${src}" alt="${nombre}" loading="lazy">`;
+  b.innerHTML = esVideo(src)
+    ? `<video src="${src}" autoplay loop muted playsinline></video>`
+    : `<img src="${src}" alt="${nombre}" loading="lazy">`;
   b.addEventListener('click', () => open({ image: src }, nombre));
   photos.appendChild(b);
 });
