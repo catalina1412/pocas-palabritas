@@ -41,7 +41,7 @@ section { padding: 5rem 5vw; }
 .lead { color: var(--graphite); max-width: 46ch; font-style: italic; font-size: 1.02rem; }
 
 /* obras: cada GIF con su espacio, sin superposición */
-.works { padding-top: 1.5rem; }
+.works { padding-top: 3rem; padding-bottom: 3rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2rem; }
 .filters button { background: none; border: 0; border-bottom: 1px solid transparent; font-family: inherit; font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--graphite); cursor: pointer; padding: .2rem 0; }
 .filters button.on, .filters button:hover { color: var(--ink); border-bottom-color: var(--accent); }
@@ -59,6 +59,16 @@ section { padding: 5rem 5vw; }
 .meta .detail { color: var(--graphite); display: block; font-size: .82rem; }
 
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; }
+
+/* talleres */
+.workshops { background: var(--snow); border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
+.workshops .label { display: table; }
+.workshops h2 { margin-bottom: 1rem; }
+.workshops-text { max-width: 52ch; margin-bottom: 2.5rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+.photos:empty { display: none; }
+.photo { background: none; border: 0; padding: 0; cursor: zoom-in; }
+.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 
 /* sobre mí */
 .about-body { max-width: 640px; }

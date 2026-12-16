@@ -12,18 +12,22 @@ function render(series) {
     if (series !== 'Todas' && w.series !== series) return;
     const card = document.createElement('button');
     card.className = 'card';
-        card.setAttribute('aria-label', 'Ver ' + w.title);
-    card.innerHTML = `<div class="sheet"><img src="${w.image}" alt="${w.title}" loading="lazy"></div>
-      <div class="meta"><div><strong>${w.title}</strong><span class="detail">${[w.medium, w.size].filter(Boolean).join(" · ")}</span></div><span class="fig">Fig. ${String(i + 1).padStart(2, "0")} · ${w.year}</span></div>`;
-    card.addEventListener('click', () => open(w));
+    const nombre = w.title || 'Collage ' + (i + 1);
+    card.setAttribute('aria-label', 'Ver ' + nombre);
+    const pie = w.title
+      ? `<div class="meta"><div><strong>${w.title}</strong><span class="detail">${[w.medium, w.size].filter(Boolean).join(' · ')}</span></div><span class="fig">${w.year || ''}</span></div>`
+      : '';
+    card.innerHTML = `<div class="sheet"><img src="${w.image}" alt="${nombre}" loading="lazy"></div>${pie}`;
+    card.addEventListener('click', () => open(w, nombre));
     grid.appendChild(card);
   });
 }
 
-function open(w) {
-  lbImg.innerHTML = `<img src="${w.image}" alt="${w.title}">`;
-  const detalle = [w.medium, w.size].filter(Boolean).join(' · ');
-  lbCap.innerHTML = `<strong>${w.title}</strong> · ${w.year}${detalle ? '<br>' + detalle : ''}`;
+function open(w, nombre) {
+  lbImg.innerHTML = `<img src="${w.image}" alt="${nombre}">`;
+  const detalle = [w.title, w.year, w.medium, w.size].filter(Boolean).join(' · ');
+  lbCap.textContent = detalle;
+  lbCap.hidden = !detalle;
   lb.hidden = false;
   document.body.style.overflow = 'hidden';
 }
@@ -50,3 +54,15 @@ if (series.length > 1) {
   filtersEl.hidden = true;
 }
 render('Todas');
+
+// Fotos de talleres (si no hay ninguna, no se muestra la cuadrícula)
+const photos = document.getElementById('photos');
+TALLERES.forEach((src, i) => {
+  const b = document.createElement('button');
+  const nombre = 'Foto de taller ' + (i + 1);
+  b.className = 'photo';
+  b.setAttribute('aria-label', 'Ver ' + nombre.toLowerCase());
+  b.innerHTML = `<img src="${src}" alt="${nombre}" loading="lazy">`;
+  b.addEventListener('click', () => open({ image: src }, nombre));
+  photos.appendChild(b);
+});
