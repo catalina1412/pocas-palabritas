@@ -64,9 +64,17 @@ h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.15; }
 /* talleres */
 .workshops { background: var(--snow); border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
 .workshops .label { display: table; }
-.workshops h2 { margin-bottom: 1rem; }
-.workshops-text { max-width: 52ch; margin-bottom: 2.5rem; }
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 340px)); gap: 1.5rem; }
+.workshops h2 { margin-bottom: 2.5rem; }
+h3 { font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; font-size: 1.35rem; margin-bottom: 1rem; }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 3rem; align-items: start; }
+.next p, .custom p { margin-bottom: 1rem; max-width: 52ch; }
+.next-name { font-family: 'Special Elite', monospace; font-size: 1.15rem; }
+.facts { color: var(--graphite); }
+.cta { display: inline-block; margin-top: .5rem; text-decoration: none; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--ink); padding: .7rem 1.2rem; transition: background .2s; }
+.cta:hover { background: var(--blue); }
+.custom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--stone); }
+@media (max-width: 800px) { .next, .custom { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 700px; }
 .photos:empty { display: none; }
 .photo { background: none; border: 0; padding: 0; cursor: zoom-in; }
 .photo img, .photo video { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
