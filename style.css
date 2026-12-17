@@ -129,7 +129,7 @@ figcaption { padding: 1rem 0 0; font-size: .85rem; color: #d9d1c1; }
   .logo { font-size: .85rem; }
   .nav nav a { margin-left: .45rem; font-size: .56rem; letter-spacing: 0; }
 }
-.corazon { width: 1.15em; height: 1.08em; margin-right: .45em; vertical-align: -.12em; color: #000; }
+.papel { width: 1.45em; height: 1.3em; margin-right: .4em; vertical-align: -.25em; color: #000; }
 @media (min-width: 641px) and (max-width: 860px) { .nav nav a { margin-left: 1.1rem; } }
 @media (max-width: 560px) { .nav { flex-direction: column; gap: .35rem; } .nav nav a { margin: 0 .5rem; } }
 .products .label { display: table; }
