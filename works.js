@@ -7,7 +7,8 @@
 const WORKS = [
   { title: "", series: "Collage", image: "images/obra-1.gif" },
   { title: "", series: "Collage", image: "images/obra-2.gif" },
-  { title: "", series: "Collage", image: "images/obra-3.gif" }
+  { title: "", series: "Collage", image: "images/obra-3.gif" },
+  { title: "", series: "Collage", image: "images/collage_globo_stopmotion_1.gif" }
 ];
 
 // ============================================================
