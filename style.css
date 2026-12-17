@@ -133,3 +133,8 @@ figcaption { padding: 1rem 0 0; font-size: .85rem; color: #d9d1c1; }
 @media (max-width: 860px) { .mariposa { width: 1.3em; height: 1.22em; margin-right: .2em; } }
 @media (min-width: 641px) and (max-width: 860px) { .nav nav a { margin-left: 1.1rem; } }
 @media (max-width: 560px) { .nav { flex-direction: column; gap: .35rem; } .nav nav a { margin: 0 .5rem; } }
+.products .label { display: table; }
+.products h2 { margin-bottom: 1rem; }
+.nav nav { text-align: right; }
+.nav nav a { white-space: nowrap; }
+@media (max-width: 560px) { .nav nav { text-align: center; line-height: 1.9; } }
